@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<script>
+MathJax = { tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+<style>
+  body { line-height: 1.6; font-family: 'Segoe UI', Arial, sans-serif; color: #111; margin: 0; line-height: 1.45; font-size: 14.5px; }
+  h1 { font-size: 26px; margin: 0 0 2px 0; }
+  h2 { font-size: 19px; margin: 22px 0 6px 0; border-bottom: 2px solid #111; padding-bottom: 3px; }
+  h3 { font-size: 16px; margin: 16px 0 4px 0; }
+  p { margin: 5px 0; }
+  .sub { color: #444; font-size: 13px; margin-bottom: 10px; }
+  .box { background: #f2f5fb; border: 1.5px solid #9db8dd; border-radius: 8px; padding: 10px 16px; margin: 10px 0; }
+  .warn { background: #fdf3e7; border: 1.5px solid #e0b26a; border-radius: 8px; padding: 10px 16px; margin: 10px 0; }
+  .steps { background: #f4f9f2; border: 1.5px solid #9dc48f; border-radius: 8px; padding: 10px 16px; margin: 10px 0; }
+  mjx-container[display="true"] { margin: 13px 0 !important; text-align: left !important; margin-left: 24px !important; }
+  .why { color: #333; font-style: italic; margin: 8px 0 10px 24px; font-size: 13.5px; }
+  table.rules { border-collapse: collapse; margin: 8px 0; }
+  table.rules td { padding: 4px 18px 4px 6px; vertical-align: top; }
+  .space { height: 80px; border-bottom: 1px dashed #bbb; margin-bottom: 14px; }
+  .prob { font-weight: bold; margin-top: 12px; }
+  .pagebreak { page-break-before: always; }
+  a { color: #1155cc; }
+  .vid { margin: 8px 0 8px 10px; }
+  ul { margin: 4px 0 8px 0; }
+  li { margin: 3px 0; }
+  img { max-width: 640px; display: block; margin: 10px auto; }
+  table.sign { border-collapse: collapse; margin: 10px 0 10px 24px; }
+  table.sign th, table.sign td { border: 1px solid #555; padding: 4px 14px; text-align: left; }
+</style>
+</head>
+<body>
+
+<h1>MATH 138 Quiz Guide — Antiderivatives, Integrals &amp; the Fundamental Theorem</h1>
+<p class="sub">MATH 138, Stewart Calculus: Concepts and Contexts, Prof. Horwitz, NJIT. Quiz review: antiderivatives (§4.8), areas and distances (§5.1), the definite integral (§5.2), evaluating definite integrals (§5.3), and the Fundamental Theorem of Calculus (§5.4). No word problems — those have not been covered yet.</p>
+<p class="sub"><a href="MATH138_Integrals_Quiz_Guide.pdf">Download the PDF version</a></p>
+
+<h2>What to study — be able to do these cold</h2>
+<ul>
+<li>Find an antiderivative: undo a derivative, and always add \(+C\) for the general antiderivative.</li>
+<li>Use an initial value to pin down \(C\).</li>
+<li>Read a definite integral as net signed area, and use its five properties without thinking.</li>
+<li>Estimate an area with left, right, and midpoint Riemann sums — and know which one overestimates and which underestimates.</li>
+<li>Use the Fundamental Theorem, both parts: differentiate an integral (Part 1, with the chain rule when the top limit is a function) and evaluate a definite integral with an antiderivative (Part 2).</li>
+<li>Use the Net Change Theorem: the integral of a rate of change is the total change.</li>
+</ul>
+
+<h2>1. Antiderivatives (§4.8)</h2>
+
+<p>\(F\) is an antiderivative of \(f\) if \(F'(x) = f(x)\). The general antiderivative is always \(F(x) + C\) — every antiderivative of the same function differs only by a constant.</p>
+
+<div class="box">
+<p><b>The rules to know:</b></p>
+\[ \int x^n \, dx = \frac{x^{n+1}}{n+1} + C, \qquad n \ne -1 \]
+\[ \int \frac{1}{x} \, dx = \ln|x| + C \]
+\[ \int e^x \, dx = e^x + C \]
+\[ \int \sin x \, dx = -\cos x + C \]
+\[ \int \cos x \, dx = \sin x + C \]
+\[ \int \sec^2 x \, dx = \tan x + C \]
+</div>
+
+<p class="prob">Example.</p>
+\[ \int (3x^2 + 2x) \, dx = x^3 + x^2 + C \]
+
+<h3>Finding \(C\) from an initial value</h3>
+<div class="steps">
+<p>Suppose \(f'(x) = 2x\) and \(f(0) = 5\).</p>
+\[ f(x) = x^2 + C \]
+<p>Plug in the starting value:</p>
+\[ 5 = 0^2 + C \quad\Longrightarrow\quad C = 5 \]
+\[ f(x) = x^2 + 5 \]
+</div>
+<p class="why">The \(+C\) is not decoration: without the initial value, \(x^2 + C\) is a whole family of curves. The starting value picks out the one curve that passes through the given point.</p>
+
+<h2>2. The definite integral — area (§5.1–§5.2)</h2>
+
+<p>\(\int_a^b f(x) \, dx\) is the <b>net signed area</b> under the curve: area above the \(x\)-axis counts positive, area below the \(x\)-axis counts negative. It is the limit of Riemann sums as the number of rectangles goes to infinity.</p>
+
+<div class="box">
+<p><b>Properties of the definite integral:</b></p>
+\[ \int_a^b (f + g) \, dx = \int_a^b f \, dx + \int_a^b g \, dx \]
+\[ \int_a^b c f \, dx = c \int_a^b f \, dx \]
+\[ \int_a^b f \, dx = -\int_b^a f \, dx \qquad \text{(flip the limits, flip the sign)} \]
+\[ \int_a^a f \, dx = 0 \]
+\[ \int_a^b f \, dx + \int_b^c f \, dx = \int_a^c f \, dx \qquad \text{(split or join intervals)} \]
+</div>
+
+<p class="prob">Geometry shortcut — faster than integrating.</p>
+<p>\(\int_{-2}^{2} \sqrt{4 - x^2} \, dx\) is the area of a half-circle of radius 2, so it equals \(2\pi\). Whenever the region is a triangle, rectangle, or (semi)circle, read the area off the picture instead of antidifferentiating.</p>
+
+<h3>Estimating area with Riemann sums (§5.1)</h3>
+<p>For \(\int_a^b f(x) \, dx\) with \(n\) rectangles: \(\Delta x = \dfrac{b - a}{n}\), then add up \(f(x_i) \cdot \Delta x\).</p>
+<ul>
+<li><b>Left sum</b> \(L_n\): use the left edge of each rectangle.</li>
+<li><b>Right sum</b> \(R_n\): use the right edge of each rectangle.</li>
+<li><b>Midpoint sum</b> \(M_n\): use the middle of each rectangle — usually the most accurate of the three.</li>
+</ul>
+
+<p class="prob">Worked example: estimate \(\int_0^2 x^2 \, dx\) with \(n = 4\), right endpoints.</p>
+<div class="steps">
+\[ \Delta x = \frac{2 - 0}{4} = 0.5 \]
+<p>Right endpoints: \(0.5,\ 1,\ 1.5,\ 2\).</p>
+\[ R_4 = 0.5 \cdot (0.25 + 1 + 2.25 + 4) \]
+\[ = 0.5 \cdot 7.5 \]
+\[ = 3.75 \]
+</div>
+<p>The true value is \(\dfrac{8}{3} \approx 2.67\), so the right sum overestimates here because \(x^2\) is increasing. <b>For an increasing function, the left sum underestimates and the right sum overestimates — flipped for a decreasing function.</b> The definite integral is what these sums approach as \(n\) gets huge.</p>
+
+<div class="pagebreak"></div>
+<h2>3. Fundamental Theorem of Calculus (§5.3–§5.4)</h2>
+
+<h3>Part 1 — the derivative of an integral gives back the function (§5.4)</h3>
+<div class="box">
+<p>If \(g(x) = \int_a^x f(t) \, dt\), then \(g'(x) = f(x)\).</p>
+<p>If the top limit is a function, use the chain rule:</p>
+\[ \frac{d}{dx} \int_a^{u(x)} f(t) \, dt = f(u(x)) \cdot u'(x) \]
+</div>
+
+<p class="prob">Example.</p>
+\[ \frac{d}{dx} \int_0^{x^2} \cos t \, dt = \cos(x^2) \cdot 2x \]
+
+<h3>Part 2 — evaluate a definite integral with any antiderivative (§5.3)</h3>
+<div class="box">
+\[ \int_a^b f(x) \, dx = F(b) - F(a), \qquad \text{where } F' = f \]
+</div>
+
+<p class="prob">Example.</p>
+\[ \int_1^3 x^2 \, dx = \left[ \frac{x^3}{3} \right]_1^3 \]
+\[ = \frac{27}{3} - \frac{1}{3} \]
+\[ = \frac{26}{3} \]
+
+<h2>4. Net Change Theorem</h2>
+
+<div class="box">
+\[ \int_a^b f'(x) \, dx = f(b) - f(a) \]
+</div>
+
+<p>The integral of a rate of change is the total change. If \(v(t)\) is velocity:</p>
+<ul>
+<li><b>Displacement</b> \(= \int_a^b v(t) \, dt\) — signed, so back-and-forth motion can cancel.</li>
+<li><b>Distance traveled</b> \(= \int_a^b |v(t)| \, dt\) — the absolute value matters, because distance cannot cancel out.</li>
+</ul>
+
+<div class="warn">
+<b>Traps to watch for:</b>
+<ul>
+<li>\(+C\) on indefinite integrals, <b>never</b> on definite ones.</li>
+<li>FTC Part 1: the bottom limit has to be a constant. If the top limit is \(x^2\) or \(\sin x\), do not forget the chain rule factor.</li>
+<li>Part 2 is \(F(b) - F(a)\), not \(F(a) - F(b)\).</li>
+<li>Area below the \(x\)-axis counts <b>negative</b> in a definite integral.</li>
+</ul>
+</div>
+
+<h2>Practice problems</h2>
+<p>Syllabus-assigned exercises from Stewart Calculus: Concepts and Contexts. Work them, then check your answers against the rules above.</p>
+<ul>
+<li><b>§4.8 Antiderivatives:</b> 2, 5, 6, 11, 13, 14, 16, 31, 34, 40, 41</li>
+<li><b>§5.1 Areas and Distances:</b> 3, 6, 14</li>
+<li><b>§5.2 The Definite Integral:</b> 48, 52, 56</li>
+<li><b>§5.3 Evaluating Definite Integrals:</b> 1, 2, 6, 8, 9, 12, 16, 20, 28</li>
+<li><b>§5.4 The Fundamental Theorem of Calculus:</b> 8, 9, 14, 16, 19, 22</li>
+</ul>
+
+<p><i>Sources: MATH 138 class material, Stewart Calculus: Concepts and Contexts — §4.8 Antiderivatives, §5.1 Areas and Distances, §5.2 The Definite Integral, §5.3 Evaluating Definite Integrals, §5.4 The Fundamental Theorem of Calculus.</i></p>
+
+</body>
+</html>
